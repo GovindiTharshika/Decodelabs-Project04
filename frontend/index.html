@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project 04: Frontend & Backend Integration</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Using Google Fonts for modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Intern Registry System</h1>
+            <p>Bridging the Gap from Isolated Scripts to Full-Stack Systems</p>
+        </header>
+
+        <div class="main-content">
+            <div class="panel form-panel">
+                <h2>Register New Intern</h2>
+                <form id="internForm">
+                    <div class="form-group">
+                        <label for="internName">Full Name</label>
+                        <input type="text" id="internName" placeholder="e.g., Jane Doe" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="internRole">Role</label>
+                        <input type="text" id="internRole" placeholder="e.g., Full Stack Developer" required>
+                    </div>
+                    <button type="submit" id="submitBtn">
+                        <span class="btn-text">Submit Registration</span>
+                        <div class="loader" id="submitLoader"></div>
+                    </button>
+                    <div id="formMessage" class="message hidden"></div>
+                </form>
+            </div>
+
+            <div class="panel list-panel">
+                <div class="list-header">
+                    <h2>Current Interns</h2>
+                    <button id="refreshBtn" class="icon-btn" title="Refresh List">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.59-10.09l5.67-5.67"/></svg>
+                    </button>
+                </div>
+                
+                <div id="internsList" class="interns-container">
+                    <div class="loader-container" id="listLoader">
+                        <div class="loader"></div>
+                        <p>Fetching interns from backend...</p>
+                    </div>
+                    <ul id="internsUl" class="hidden"></ul>
+                    <div id="listError" class="message error-message hidden"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
